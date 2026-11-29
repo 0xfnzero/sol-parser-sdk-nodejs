@@ -178,6 +178,9 @@ export interface PumpFunTradeEvent {
   /** Original outer instruction for wrapped execution or an unresolved Shred candidate. */
   third_program?: RawInstructionPayload | null;
   creator_fee_unclaimed?: bigint;
+  quote_transfer_fee?: bigint;
+  /** Included in fee; never add twice. Unknown for Shred-only events. */
+  block0_fee?: bigint;
   metadata: EventMetadata;
   mint: string;
   sol_amount: bigint;

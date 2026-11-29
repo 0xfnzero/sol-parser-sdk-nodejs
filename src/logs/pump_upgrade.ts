@@ -19,6 +19,7 @@ export interface PumpFunPostCompleteBuyEvent {
   pool_quote_reserves_before: bigint;
   pool_base_reserves_after: bigint;
   pool_quote_reserves_after: bigint;
+  block0_fee?: bigint;
 }
 export interface PumpFunSweepBondingCurveFeeEvent {
   metadata: EventMetadata;
@@ -88,7 +89,7 @@ export function parsePumpUpgradeEvent(
 ): DexEvent | null {
   const type = pumpUpgradeEventType(disc, programId);
   if (type === "PumpFunPostCompleteBuy") {
-    if (data.length != 224) return null;
+    if (data.length != 224 && data.length != 232) return null;
     return {
       PumpFunPostCompleteBuy: {
         metadata,
@@ -108,6 +109,7 @@ export function parsePumpUpgradeEvent(
         pool_quote_reserves_before: readU64LE(data, 200)!,
         pool_base_reserves_after: readU64LE(data, 208)!,
         pool_quote_reserves_after: readU64LE(data, 216)!,
+        block0_fee: readU64LE(data, 224) ?? 0n,
       },
     };
   }

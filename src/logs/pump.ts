@@ -177,9 +177,13 @@ export function parseTradeFromData(data: Uint8Array, metadata: EventMetadata, is
   const holder_rewards_bps = readOptionalU64(data, tail);
   const holder_rewards = readOptionalU64(data, tail);
 
+  const remaining = Math.max(0, data.length - tail.value);
+  if (remaining < 24 && remaining % 8 !== 0) return null;
   const creator_fee_unclaimed=readOptionalU64(data,tail);
+  const quote_transfer_fee=readOptionalU64(data,tail);
+  const block0_fee=readOptionalU64(data,tail);
   const trade: PumpFunTradeEvent = {
-    creator_fee_unclaimed,
+    creator_fee_unclaimed, quote_transfer_fee, block0_fee,
     metadata,
     mint,
     sol_amount,

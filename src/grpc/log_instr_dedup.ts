@@ -213,6 +213,7 @@ function mergePumpfunTrade(log: EventPayload, ix: EventPayload): void {
     "quote_amount",
     "virtual_quote_reserves",
     "real_quote_reserves",
+    "creator_fee_unclaimed", "quote_transfer_fee", "block0_fee",
     "holder_rewards_bps",
     "holder_rewards",
   ]) {

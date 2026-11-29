@@ -21,7 +21,7 @@ async function main() {
   const wireBody:any=await wireResponse.json();
   if(wireBody.error||!wireBody.result)throw Error('Wire transaction unavailable');
   cases=[{raw:body.result,wire_rpc:wireBody.result}];
- } else cases=['pump_create_alt_20261026.json','pump_multi_hop_20261025.json','wrapped_pumpfun_reported.json'].flatMap(name=>JSON.parse(readFileSync(resolve(__dirname,'../tests/fixtures',name),'utf8')).cases);
+ } else cases=['pump_create_alt_20261026.json','pump_multi_hop_20261025.json','wrapped_pumpfun_reported.json', 'pump_block0_replay.json'].flatMap(name=>JSON.parse(readFileSync(resolve(__dirname,'../tests/fixtures',name),'utf8')).cases);
  for(const {raw,wire_rpc} of cases) {
   if(wire_rpc) {
    const tx=wireBytesToShredWasmTx(Buffer.from(wire_rpc.transaction[0],'base64'));

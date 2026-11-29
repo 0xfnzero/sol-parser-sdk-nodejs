@@ -204,6 +204,9 @@ function mergePumpfunTradeInstruction(base: Record<string, any>, inner: Record<s
   }
 
   for (const key of [
+    "creator_fee_unclaimed",
+    "quote_transfer_fee",
+    "block0_fee",
     "cashback_fee_basis_points",
     "cashback",
     "buyback_fee_basis_points",
